@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign Up | MessageGuard</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body class="mg-page portal-body">
+    <header class="mg-topbar">
+      <a class="mg-brand" href="index.html">
+        <span>Aegis Family Safety</span>
+        <strong>MessageGuard</strong>
+      </a>
+      <nav class="mg-nav" aria-label="Primary navigation">
+        <a href="index.html">Protection</a>
+        <a href="index.html#scam-statistics">Scam Data</a>
+        <a href="index.html#how-it-works">How it Works</a>
+        <a href="analyze.html">Security Hub</a>
+        <a href="overview.html">Overview</a>
+        <a href="index.html#for-families">For Families</a>
+      </nav>
+      <div class="mg-topbar-actions">
+        <a class="mg-signin-button" href="signin.html">Sign In</a>
+        <a class="mg-signup-button active-auth" href="signup.html">Sign Up</a>
+      </div>
+    </header>
+
+    <main class="auth-shell signup-shell">
+      <section class="auth-card signup-card" aria-labelledby="signupTitle">
+        <div class="card-heading">
+          <p class="eyebrow">Start protection</p>
+          <h1 id="signupTitle">Create your MessageGuard account</h1>
+          <p class="auth-copy">Register the protected adult and the adult-child contact who should receive scam alerts.</p>
+        </div>
+
+        <form class="auth-form" id="signupForm" novalidate>
+          <div class="auth-grid two-column">
+            <div class="form-field">
+              <label for="fullName">Full name</label>
+              <input id="fullName" name="fullName" type="text" autocomplete="name" required placeholder="Jane Smith">
+            </div>
+
+            <div class="form-field">
+              <label for="signupEmail">Email</label>
+              <input id="signupEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="signupPassword">Password</label>
+            <input id="signupPassword" name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="Use at least 8 characters">
+          </div>
+
+          <div class="form-field">
+            <label for="signupReason">Reason for using MessageGuard</label>
+            <textarea id="signupReason" name="reason" rows="4" required placeholder="Tell us who you want to protect or what scams you are most worried about."></textarea>
+          </div>
+
+          <section class="care-contact-section" aria-labelledby="careContactTitle">
+            <div>
+              <p class="eyebrow">Care contact</p>
+              <h2 id="careContactTitle">Protected adult and adult-child contact</h2>
+            </div>
+
+            <div class="auth-grid two-column">
+              <div class="form-field">
+                <label for="protectedAdultName">Protected adult name</label>
+                <input id="protectedAdultName" name="protectedAdultName" type="text" autocomplete="name" required placeholder="Robert Smith">
+              </div>
+              <div class="form-field">
+                <label for="protectedAdultAge">Protected adult age</label>
+                <input id="protectedAdultAge" name="protectedAdultAge" type="number" min="18" max="120" required placeholder="72">
+              </div>
+            </div>
+
+            <div class="auth-grid two-column">
+              <div class="form-field">
+                <label for="adultChildEmail">Adult-child email</label>
+                <input id="adultChildEmail" name="adultChildEmail" type="email" autocomplete="email" required placeholder="caregiver@example.com">
+              </div>
+              <div class="form-field">
+                <label for="adultChildContact">Adult-child contact phone</label>
+                <input id="adultChildContact" name="adultChildContact" type="tel" autocomplete="tel" required placeholder="555-123-4567">
+              </div>
+            </div>
+          </section>
+
+          <fieldset class="plan-fieldset">
+            <legend>Choose a plan</legend>
+            <div class="plan-options">
+              <label class="plan-option">
+                <input type="radio" name="plan" value="Basic" required checked>
+                <span>
+                  <strong>Basic</strong>
+                  <b class="plan-price">$0/month</b>
+                  <small>Message and URL checks for one person.</small>
+                </span>
+              </label>
+              <label class="plan-option">
+                <input type="radio" name="plan" value="Family" required>
+                <span>
+                  <strong>Family</strong>
+                  <b class="plan-price">$9/month</b>
+                  <small>Shared protection for a household.</small>
+                </span>
+              </label>
+              <label class="plan-option">
+                <input type="radio" name="plan" value="Premium" required>
+                <span>
+                  <strong>Premium</strong>
+                  <b class="plan-price">$19/month</b>
+                  <small>Priority review and advanced alerts.</small>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <section class="demo-payment" aria-labelledby="paymentTitle">
+            <div>
+              <p class="eyebrow">Demo payment</p>
+              <h2 id="paymentTitle">Credit card details</h2>
+            </div>
+            <p>Optional demo only. These values are not submitted or validated by MessageGuard.</p>
+
+            <div class="auth-grid two-column">
+              <div class="form-field">
+                <label for="cardName">Cardholder name</label>
+                <input id="cardName" name="cardName" type="text" autocomplete="cc-name" placeholder="Jane Smith">
+              </div>
+              <div class="form-field">
+                <label for="cardNumber">Card number</label>
+                <input id="cardNumber" name="cardNumber" inputmode="numeric" autocomplete="cc-number" placeholder="4242 4242 4242 4242">
+              </div>
+            </div>
+
+            <div class="auth-grid card-grid">
+              <div class="form-field">
+                <label for="cardExpiry">Expiration</label>
+                <input id="cardExpiry" name="cardExpiry" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY">
+              </div>
+              <div class="form-field">
+                <label for="cardCvc">CVC</label>
+                <input id="cardCvc" name="cardCvc" inputmode="numeric" autocomplete="cc-csc" placeholder="123">
+              </div>
+              <div class="form-field">
+                <label for="billingZip">Billing ZIP</label>
+                <input id="billingZip" name="billingZip" inputmode="numeric" autocomplete="postal-code" placeholder="10001">
+              </div>
+            </div>
+          </section>
+
+          <button class="button primary full" type="submit">Create Account</button>
+          <p class="auth-status hidden" id="authStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a href="signin.html">Sign in</a></p>
+      </section>
+    </main>
+
+    <script src="auth.js"></script>
+  </body>
+</html>

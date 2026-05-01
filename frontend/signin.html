@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign In | MessageGuard</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body class="mg-page portal-body">
+    <header class="mg-topbar">
+      <a class="mg-brand" href="index.html">
+        <span>Aegis Family Safety</span>
+        <strong>MessageGuard</strong>
+      </a>
+      <nav class="mg-nav" aria-label="Primary navigation">
+        <a href="index.html">Protection</a>
+        <a href="index.html#scam-statistics">Scam Data</a>
+        <a href="index.html#how-it-works">How it Works</a>
+        <a href="analyze.html">Security Hub</a>
+        <a href="overview.html">Overview</a>
+        <a href="index.html#for-families">For Families</a>
+      </nav>
+      <div class="mg-topbar-actions">
+        <a class="mg-signin-button active-auth" href="signin.html">Sign In</a>
+        <a class="mg-signup-button" href="signup.html">Sign Up</a>
+      </div>
+    </header>
+
+    <main class="auth-shell">
+      <section class="auth-card" aria-labelledby="signinTitle">
+        <div class="card-heading">
+          <p class="eyebrow">Account access</p>
+          <h1 id="signinTitle">Sign in to MessageGuard</h1>
+          <p class="auth-copy">Sign in with the account email and password used during registration.</p>
+        </div>
+
+        <form class="auth-form" id="signinForm" novalidate>
+          <div class="form-field">
+            <label for="signinEmail">Email</label>
+            <input id="signinEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+          </div>
+
+          <div class="form-field">
+            <label for="signinPassword">Password</label>
+            <input id="signinPassword" name="password" type="password" autocomplete="current-password" required minlength="8" placeholder="Enter your password">
+          </div>
+
+          <button class="button primary full" type="submit">Sign In</button>
+          <p class="auth-status hidden" id="authStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="auth-switch">New to MessageGuard? <a href="signup.html">Create an account</a></p>
+      </section>
+    </main>
+
+    <script src="auth.js"></script>
+  </body>
+</html>

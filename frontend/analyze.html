@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Security Hub | MessageGuard</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body class="mg-page portal-body">
+    <header class="mg-topbar">
+      <a class="mg-brand" href="index.html">
+        <span>Aegis Family Safety</span>
+        <strong>MessageGuard</strong>
+      </a>
+      <nav class="mg-nav" aria-label="Primary navigation">
+        <a href="index.html">Protection</a>
+        <a href="index.html#scam-statistics">Scam Data</a>
+        <a href="index.html#how-it-works">How it Works</a>
+        <a class="active" href="analyze.html">Security Hub</a>
+        <a href="overview.html">Overview</a>
+        <a href="index.html#for-families">For Families</a>
+      </nav>
+      <div class="mg-topbar-actions">
+        <a class="mg-signin-button" href="signin.html">Sign In</a>
+        <a class="mg-signup-button" href="signup.html">Sign Up</a>
+        <a class="mg-pill-button" href="index.html">Home &rarr;</a>
+      </div>
+    </header>
+
+    <main class="mg-analyze-shell">
+      <section class="mg-analyze-intro">
+        <p class="eyebrow">Security Hub</p>
+        <h1>Scan a suspicious message, link, or QR code.</h1>
+        <p>Paste the message exactly as you received it or upload a QR screenshot. MessageGuard will extract links, check threat signals, and return a plain-English verdict.</p>
+      </section>
+
+      <section class="input-card mg-analyze-card" id="inputCard">
+        <div class="card-heading">
+          <p class="eyebrow">Analyse content</p>
+          <h1>Check a suspicious message, URL, or QR code</h1>
+        </div>
+
+        <div class="analysis-tabs" role="tablist" aria-label="Choose analysis type">
+          <button class="analysis-tab active" id="textTab" type="button" data-mode="text" role="tab" aria-selected="true" aria-controls="textPanel">Text or URL</button>
+          <button class="analysis-tab" id="qrTab" type="button" data-mode="qr" role="tab" aria-selected="false" aria-controls="qrPanel">QR code</button>
+        </div>
+
+        <div class="analysis-panel" id="textPanel" role="tabpanel" aria-labelledby="textTab">
+          <label for="messageInput">Message text</label>
+          <textarea id="messageInput" rows="7" placeholder="Paste the suspicious message or URL here..."></textarea>
+          <div class="input-row">
+            <span id="charCount">0 characters</span>
+          </div>
+        </div>
+
+        <form class="analysis-panel hidden" id="qrPanel" role="tabpanel" aria-labelledby="qrTab">
+          <label for="qrFile">QR code image</label>
+          <input id="qrFile" name="file" type="file" accept="image/png,image/jpeg,image/webp,image/*">
+          <img id="qrPreview" class="qr-preview hidden" alt="Selected QR code preview">
+        </form>
+
+        <button class="button primary full" id="analyzeButton" disabled>Analyse Message</button>
+      </section>
+
+      <section class="loading-card hidden" id="loadingCard" aria-live="polite">
+        <div class="spinner"></div>
+        <p id="loadingText">Extracting links...</p>
+      </section>
+
+      <section class="result-card hidden" id="resultCard" aria-live="polite">
+        <div class="result-topline">
+          <span class="verdict-badge" id="verdictBadge">SAFE</span>
+          <span class="confidence" id="confidenceText">Confidence 0%</span>
+        </div>
+        <div class="decision-description">
+          <strong>Decision details</strong>
+          <p id="decisionDescriptionText"></p>
+        </div>
+        <p class="explanation" id="explanationText"></p>
+        <div class="recommendation">
+          <strong>Recommended action</strong>
+          <p id="recommendationText"></p>
+        </div>
+
+        <div class="qr-result-section hidden" id="qrResultSection">
+          <h2>Decoded QR Content</h2>
+          <code id="qrText"></code>
+        </div>
+
+        <div class="url-section hidden" id="urlSection">
+          <h2>URLs Found</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>URL</th>
+                  <th>Status</th>
+                  <th>Threat Feed Hit</th>
+                </tr>
+              </thead>
+              <tbody id="urlRows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="flags-section hidden" id="flagsSection">
+          <h2>Flagged Phrases</h2>
+          <div class="tags" id="flagTags"></div>
+        </div>
+
+        <button class="button secondary full" id="resetButton">Check Another Item</button>
+      </section>
+
+      <section class="error-card hidden" id="errorCard">
+        <strong>MessageGuard could not analyse that message.</strong>
+        <p>Make sure the backend is running on localhost:8000, then try again.</p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

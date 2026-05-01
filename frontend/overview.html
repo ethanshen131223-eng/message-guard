@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Overview | MessageGuard</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body class="mg-page portal-body">
+    <header class="mg-topbar">
+      <a class="mg-brand" href="index.html">
+        <span>Aegis Family Safety</span>
+        <strong>MessageGuard</strong>
+      </a>
+      <nav class="mg-nav" aria-label="Primary navigation">
+        <a href="index.html">Protection</a>
+        <a href="index.html#scam-statistics">Scam Data</a>
+        <a href="index.html#how-it-works">How it Works</a>
+        <a href="analyze.html">Security Hub</a>
+        <a class="active" href="overview.html">Overview</a>
+        <a href="index.html#for-families">For Families</a>
+      </nav>
+      <div class="mg-topbar-actions">
+        <a class="mg-signin-button" href="signin.html">Sign In</a>
+        <a class="mg-signup-button" href="signup.html">Sign Up</a>
+        <a class="mg-pill-button" href="analyze.html">Scan &rarr;</a>
+      </div>
+    </header>
+
+    <main class="overview-shell">
+      <section class="overview-intro">
+        <p class="eyebrow">Family safety overview</p>
+        <h1>Past requests, scam history, and notifications.</h1>
+        <p>This dashboard syncs with scans completed in the Security Hub and saves them in a local JSON history file.</p>
+      </section>
+
+      <section class="overview-summary-grid" aria-label="Account summary">
+        <article class="overview-metric-card">
+          <span>Requests checked</span>
+          <strong id="requestsChecked">0</strong>
+          <p id="requestsRecent">0 in the last 7 days</p>
+        </article>
+        <article class="overview-metric-card warning">
+          <span>Scams blocked</span>
+          <strong id="scamsBlocked">0</strong>
+          <p id="scamsRecent">0 high-risk messages this week</p>
+        </article>
+        <article class="overview-metric-card">
+          <span>Adult child alerts</span>
+          <strong id="adultChildAlerts">0</strong>
+          <p id="lastAlert">No alerts sent yet</p>
+        </article>
+        <article class="overview-metric-card safe">
+          <span>Safe requests</span>
+          <strong id="safeRequests">0</strong>
+          <p>No action needed</p>
+        </article>
+      </section>
+
+      <p class="overview-load-status" id="overviewStatus" role="status" aria-live="polite">Loading saved request history...</p>
+
+      <section class="overview-panel scam-trend-panel">
+        <div class="overview-panel-heading">
+          <div>
+            <p class="eyebrow">Scam trend</p>
+            <h2>Scams over the last 7 days</h2>
+          </div>
+          <span class="chart-note" id="scamTrendTotal">0 total scams</span>
+        </div>
+        <div class="scam-line-chart" aria-label="Broken line graph showing scams by day">
+          <div class="scam-chart-y-axis" id="scamTrendYAxis" aria-hidden="true"></div>
+          <div class="scam-chart-plot">
+            <svg id="scamTrendChart" viewBox="0 0 700 260" role="img" aria-labelledby="scamTrendTitle scamTrendDesc" preserveAspectRatio="none">
+              <title id="scamTrendTitle">Scams over the last 7 days</title>
+              <desc id="scamTrendDesc">A broken line graph showing how many scam verdicts were saved each day.</desc>
+              <g id="scamTrendGrid"></g>
+              <polyline id="scamTrendLine" points="" fill="none"></polyline>
+              <g id="scamTrendPoints"></g>
+            </svg>
+            <div class="scam-chart-labels" id="scamTrendLabels" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="overview-layout">
+        <article class="overview-panel">
+          <div class="overview-panel-heading">
+            <div>
+              <p class="eyebrow">Request history</p>
+              <h2>Recent scans</h2>
+            </div>
+            <a class="overview-action" href="analyze.html">New Scan</a>
+          </div>
+          <div class="table-wrap">
+            <table class="overview-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Request</th>
+                  <th>Source</th>
+                  <th>Verdict</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="historyRows"></tbody>
+            </table>
+          </div>
+          <section class="more-analytics" aria-labelledby="moreAnalyticsTitle">
+            <div class="overview-panel-heading compact">
+              <div>
+                <p class="eyebrow">More analytics</p>
+                <h2 id="moreAnalyticsTitle">Family risk signals</h2>
+              </div>
+            </div>
+            <div class="analytics-grid" id="analyticsGrid"></div>
+          </section>
+        </article>
+
+        <aside class="overview-panel">
+          <div class="overview-panel-heading">
+            <div>
+              <p class="eyebrow">Adult child</p>
+              <h2>Notifications sent</h2>
+            </div>
+          </div>
+          <div class="notification-list" id="notificationList"></div>
+        </aside>
+      </section>
+
+      <section class="overview-panel">
+        <div class="overview-panel-heading">
+          <div>
+            <p class="eyebrow">Scam patterns</p>
+            <h2>Most common warning signs</h2>
+          </div>
+        </div>
+        <div class="pattern-grid" id="patternGrid"></div>
+      </section>
+    </main>
+    <script src="overview.js"></script>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+.DS_Store
+Thumbs.db
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+!**/.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# JavaScript
+node_modules/
+
+# Build artifacts
+build/
+dist/
+*.log
+
+# Local app data
+data/accounts.json
+data/request_history.json
+data/email_outbox/
+LLM Portion/MessageGuard_LLM/data/accounts.json
+LLM Portion/MessageGuard_LLM/data/request_history.json
+LLM Portion/MessageGuard_LLM/data/email_outbox/
